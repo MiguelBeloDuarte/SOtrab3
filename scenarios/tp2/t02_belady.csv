@@ -1,0 +1,4 @@
+# t02_belady - anomalia de Belady: correr com 3 frames e depois com --pframes 4
+# parametros: --pframes 3 --threshold 0
+# FIFO esperado: pframes 3 -> faults=9 ; pframes 4 -> faults=10 (mais memoria, mais faltas)
+100,0,0,[1,2,3,4,1,2,5,1,2,3,4,5]

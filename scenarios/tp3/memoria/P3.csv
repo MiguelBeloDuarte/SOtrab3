@@ -1,0 +1,5 @@
+# memoria - 3 processos a partilhar 6 frames (18 paginas distintas)
+# parametros: --pframes 6 --threshold 0 --slice 100
+# memoria/P3 - ver P1.csv (bursts mais curtos, bloqueios mais longos)
+150,150,0,[-1,2,3,4]
+150,0,0,[5,1,6,2]

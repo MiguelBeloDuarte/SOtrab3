@@ -1,0 +1,7 @@
+# paralelo - 2 aplicacoes CPU-bound (2 x 1 s): comparar 1 core com 2 cores
+# parametros: --pframes 10 --threshold 0
+# paralelo/A - aplicacao CPU-bound: 2 bursts de 1 s, sem bloqueios
+#   1 core : A e B partilham o core -> cada aplicacao demora ~4 s (Elapsed)
+#   2 cores: A e B correm em paralelo -> cada aplicacao demora ~2 s
+1000,0,0,[1,2,-3]
+1000,0,0,[1,2,4]

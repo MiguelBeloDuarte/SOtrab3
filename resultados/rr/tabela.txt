@@ -1,0 +1,25 @@
+TABELA — cenário rr — cores=2, vpages=16, pframes=10, threshold=3
+Aplicações: A = pid 2713, B = pid 2714, C = pid 2715
+RANDOM com --seed 1. * = menos faltas. Verificação: faltas = swap-in + nº de páginas distintas.
+
+Escalonador  Memória │ Faltas  Swap-in  Swap-out │ Verificação │ Escolhas  Preempções │ Fim (ms)
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+FIFO         FIFO    │     9*       0         1 │      ✓      │        3           0 │     2130
+FIFO         RANDOM  │     9*       0         1 │      ✓      │        3           0 │     2118
+FIFO         LRU     │     9*       0         1 │      ✓      │        3           0 │     2120
+FIFO         NRU     │     9*       0         1 │      ✓      │        3           0 │     2118
+FIFO         CLOCK   │     9*       0         1 │      ✓      │        3           0 │     2120
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+RR           FIFO    │     9*       0         1 │      ✓      │       12           9 │     1726
+RR           RANDOM  │     9*       0         1 │      ✓      │       12           9 │     1716
+RR           LRU     │     9*       0         1 │      ✓      │       12           9 │     1716
+RR           NRU     │     9*       0         1 │      ✓      │       12           9 │     1718
+RR           CLOCK   │     9*       0         1 │      ✓      │       12           9 │     1716
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+MLFQ         FIFO    │     9*       0         1 │      ✓      │       12           9 │     1718
+MLFQ         RANDOM  │     9*       0         1 │      ✓      │       12           9 │     1716
+MLFQ         LRU     │     9*       0         1 │      ✓      │       12           9 │     1721
+MLFQ         NRU     │     9*       0         1 │      ✓      │       12           9 │     1726
+MLFQ         CLOCK   │     9*       0         1 │      ✓      │       12           9 │     1716
+
+Relatório completo de cada linha: resultados/rr/<ESC>-<MEM>-<N>cores/relatorio.txt

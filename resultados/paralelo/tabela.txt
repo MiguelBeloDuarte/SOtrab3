@@ -1,0 +1,25 @@
+TABELA — cenário paralelo — cores=2, vpages=16, pframes=10, threshold=0
+Aplicações: A = pid 4906, B = pid 4907
+RANDOM com --seed 1. * = menos faltas. Verificação: faltas = swap-in + nº de páginas distintas.
+
+Escalonador  Memória │ Faltas  Swap-in  Swap-out │ Verificação │ Escolhas  Preempções │ Fim (ms)
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+FIFO         FIFO    │     9*       0         0 │      ✓      │        4           0 │     2138
+FIFO         RANDOM  │     9*       0         0 │      ✓      │        4           0 │     2127
+FIFO         LRU     │     9*       0         0 │      ✓      │        4           0 │     2129
+FIFO         NRU     │     9*       0         0 │      ✓      │        4           0 │     2133
+FIFO         CLOCK   │     9*       0         0 │      ✓      │        4           0 │     2139
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+RR           FIFO    │     9*       0         0 │      ✓      │        8           4 │     2129
+RR           RANDOM  │     9*       0         0 │      ✓      │        8           4 │     2130
+RR           LRU     │     9*       0         0 │      ✓      │        8           4 │     2129
+RR           NRU     │     9*       0         0 │      ✓      │        8           4 │     2119
+RR           CLOCK   │     9*       0         0 │      ✓      │        8           4 │     2121
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+MLFQ         FIFO    │     9*       0         0 │      ✓      │        8           4 │     2130
+MLFQ         RANDOM  │     9*       0         0 │      ✓      │        8           4 │     2139
+MLFQ         LRU     │     9*       0         0 │      ✓      │        8           4 │     2130
+MLFQ         NRU     │     9*       0         0 │      ✓      │        8           4 │     2129
+MLFQ         CLOCK   │     9*       0         0 │      ✓      │        8           4 │     2130
+
+Relatório completo de cada linha: resultados/paralelo/<ESC>-<MEM>-<N>cores/relatorio.txt

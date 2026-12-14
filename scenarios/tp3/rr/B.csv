@@ -1,0 +1,6 @@
+# rr - 3 tarefas de 1000 ms a rodar por 2 cores (RR, slice 300 ms)
+# parametros: --sched RR --slice 300
+# rr/B - um burst de 1000 ms de CPU (tres aplicacoes iguais: A, B e C)
+#   3 tarefas para 2 cores: a cada 300 ms quem esgota o slice vai para o fim da READY
+#   e o core tira a da cabeca -> as 3 rodam pelos 2 cores; cada burst precisa de 4 slices (300+300+300+100)
+1000,0,0,[1,2,3]

@@ -1,0 +1,9 @@
+# t05_sujas - paginas limpas vs sujas (4 frames)
+# parametros: --pframes 4 --threshold 0
+# fase 1: cria 6 paginas (paginas novas nascem sujas)
+100,0,0,[1,2,3,4,5,6]
+# fase 2: so leituras de 1..4 (voltam do swap limpas)
+100,0,0,[1,2,3,4]
+# fase 3: escritas em 5 e 6 alternadas com leituras
+100,0,0,[-5,-6,1,2,-5,-6]
+100,0,0,[3,4,-5,-6,1,2]

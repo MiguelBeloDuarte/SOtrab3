@@ -1,0 +1,6 @@
+# t00_infografico - exemplo do infografico FIFO da aula: 3 frames, 8 acessos
+# parametros: --pframes 3 --threshold 0
+# esperado: 8 acessos | 5 faults | 2 swap-outs | 0 swap-ins
+# acesso 5 (pagina 4): expulsa a 1 -> RAM tem 4,2,3, Swap tem 1
+# acesso 7 (pagina 5): expulsa a 2 -> RAM tem 4,5,3, Swap tem 1,2
+100,0,0,[1,2,3,1,4,2,5,3]

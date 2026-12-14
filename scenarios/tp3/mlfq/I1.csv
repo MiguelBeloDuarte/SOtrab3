@@ -1,0 +1,12 @@
+# mlfq - BATCH (2 x 3 s) + 2 interativos num core: niveis, preempcao e boost
+# parametros: --sched MLFQ --slice 300 --cores 1
+# mlfq/I1 - processo interativo: 8 x (100 ms de CPU + 200 ms bloqueado)
+# acaba sempre o burst antes do slice (300 ms) -> fica no nivel 0 e passa a frente do BATCH
+100,200,0,[1,2]
+100,200,0,[1,-2]
+100,200,0,[1,2]
+100,200,0,[3,1]
+100,200,0,[1,2]
+100,200,0,[1,-2]
+100,200,0,[1,2]
+100,0,0,[3,1]

@@ -1,0 +1,9 @@
+# memoria - 3 processos a partilhar 6 frames (18 paginas distintas)
+# parametros: --pframes 6 --threshold 0 --slice 100
+# memoria/P1 - tres processos (P1, P2, P3) a partilhar uma RAM pequena
+#   - 18 paginas distintas (6 por processo) para 6 frames -> ha expulsoes entre processos
+#     (no trace: "p<pid>:<pagina>" = pagina de outro processo)
+#   - invariante: faltas = swap-in + 18 (cada pagina distinta so e "nova" uma vez)
+200,100,0,[1,2,3,-1]
+200,100,0,[4,1,2,5]
+200,0,0,[1,-2,6,3]

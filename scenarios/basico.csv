@@ -1,0 +1,4 @@
+# basico - cenario basico fornecido com o codigo base
+# parametros: --vpages 30 --pframes 20 --threshold 1
+300,50,0,[0,1,-2,3,-4,5,6]
+300,50,0,[7,-8,9,10,-11,12]

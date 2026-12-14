@@ -1,0 +1,25 @@
+TABELA — cenário t01_slides — cores=1, vpages=16, pframes=3, threshold=0
+Aplicações: t01_slides = pid 7602
+RANDOM com --seed 1. * = menos faltas. Verificação: faltas = swap-in + nº de páginas distintas.
+
+Escalonador  Memória │ Faltas  Swap-in  Swap-out │ Verificação │ Escolhas  Preempções │ Fim (ms)
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+FIFO         FIFO    │     7        3         4 │      ✓      │        1           0 │      203
+FIFO         RANDOM  │     6        2         3 │      ✓      │        1           0 │      203
+FIFO         LRU     │     5*       1         2 │      ✓      │        1           0 │      212
+FIFO         NRU     │     6        2         2 │      ✓      │        1           0 │      212
+FIFO         CLOCK   │     7        3         4 │      ✓      │        1           0 │      203
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+RR           FIFO    │     7        3         4 │      ✓      │        1           0 │      203
+RR           RANDOM  │     6        2         3 │      ✓      │        1           0 │      212
+RR           LRU     │     5*       1         2 │      ✓      │        1           0 │      203
+RR           NRU     │     6        2         2 │      ✓      │        1           0 │      212
+RR           CLOCK   │     7        3         4 │      ✓      │        1           0 │      203
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+MLFQ         FIFO    │     7        3         4 │      ✓      │        1           0 │      204
+MLFQ         RANDOM  │     6        2         3 │      ✓      │        1           0 │      203
+MLFQ         LRU     │     5*       1         2 │      ✓      │        1           0 │      212
+MLFQ         NRU     │     6        2         2 │      ✓      │        1           0 │      202
+MLFQ         CLOCK   │     7        3         4 │      ✓      │        1           0 │      213
+
+Relatório completo de cada linha: resultados/t01_slides/<ESC>-<MEM>-<N>cores/relatorio.txt

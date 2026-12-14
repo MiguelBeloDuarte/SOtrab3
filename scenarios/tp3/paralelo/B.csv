@@ -1,0 +1,5 @@
+# paralelo - 2 aplicacoes CPU-bound (2 x 1 s): comparar 1 core com 2 cores
+# parametros: --pframes 10 --threshold 0
+# paralelo/B - igual a A (ver A.csv), com outras paginas
+1000,0,0,[1,-2,3]
+1000,0,0,[3,4,5]

@@ -1,0 +1,6 @@
+# memoria - 3 processos a partilhar 6 frames (18 paginas distintas)
+# parametros: --pframes 6 --threshold 0 --slice 100
+# memoria/P2 - ver P1.csv
+200,100,0,[1,-2,3]
+200,100,0,[2,4,-5,1]
+200,0,0,[6,1,2]

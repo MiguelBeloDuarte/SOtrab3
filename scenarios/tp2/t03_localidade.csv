@@ -1,0 +1,7 @@
+# t03_localidade - paginas quentes 1 e 2 + varrimento de paginas frias (4 frames)
+# parametros: --pframes 4 --threshold 0
+100,0,0,[1,2,3,1,2,4]
+100,0,0,[1,2,5,1,2,6]
+100,0,0,[1,2,7,1,2,8]
+100,0,0,[1,2,9,1,2,10]
+100,0,0,[1,2,3,1,2,4]

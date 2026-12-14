@@ -1,0 +1,16 @@
+# t08_misto - cenario maior do TP2: 84 acessos, 20 frames com daemon
+# parametros: --pframes 20 --threshold 4
+# fase 1: carga inicial (codigo 1-4 lido, dados 5-12 escritos)
+300,50,0,[1,2,3,4,-5,-6,-7,-8]
+300,50,0,[1,2,-9,-10,-11,-12,3,4]
+# fase 2: localidade (hot set 1-8) com varrimento de paginas frias 13-24
+300,50,0,[1,2,13,14,15,5,6,1,2]
+300,50,0,[3,4,16,17,18,-7,-8,3,4]
+300,50,0,[1,2,19,20,21,5,6,1,2]
+300,50,0,[3,4,22,23,24,-7,-8,3,4]
+# fase 3: varrimento grande 9-30
+300,50,0,[9,10,11,12,25,26,27,28,29,30]
+# fase 4: regresso ao hot set, com escritas
+300,50,0,[1,2,3,4,-5,-6,7,8]
+300,50,0,[1,-2,3,-4,5,6,7,8]
+200,0,0,[30,29,-1,2,28,-3]

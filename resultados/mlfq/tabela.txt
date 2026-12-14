@@ -1,0 +1,25 @@
+TABELA — cenário mlfq — cores=1, vpages=16, pframes=10, threshold=3
+Aplicações: BATCH = pid 2655, I1 = pid 2656, I2 = pid 2657
+RANDOM com --seed 1. * = menos faltas. Verificação: faltas = swap-in + nº de páginas distintas.
+
+Escalonador  Memória │ Faltas  Swap-in  Swap-out │ Verificação │ Escolhas  Preempções │ Fim (ms)
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+FIFO         FIFO    │    14        2         4 │      ✓      │       18           0 │     8555
+FIFO         RANDOM  │    13*       1         2 │      ✓      │       18           0 │     8598
+FIFO         LRU     │    14        2         4 │      ✓      │       18           0 │     8553
+FIFO         NRU     │    14        2         4 │      ✓      │       18           0 │     8580
+FIFO         CLOCK   │    14        2         2 │      ✓      │       18           0 │     8623
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+RR           FIFO    │    14        2         3 │      ✓      │       36          18 │     7608
+RR           RANDOM  │    16        4         6 │      ✓      │       36          18 │     7611
+RR           LRU     │    14        2         3 │      ✓      │       36          18 │     7626
+RR           NRU     │    14        2         3 │      ✓      │       36          18 │     7629
+RR           CLOCK   │    16        4         5 │      ✓      │       36          18 │     7623
+─────────────────────┼───────────────────────────┼─────────────┼──────────────────────┼─────────
+MLFQ         FIFO    │    14        2         3 │      ✓      │       47          29 │     7613
+MLFQ         RANDOM  │    16        4         5 │      ✓      │       43          25 │     7622
+MLFQ         LRU     │    14        2         3 │      ✓      │       43          25 │     7623
+MLFQ         NRU     │    14        2         3 │      ✓      │       43          25 │     7615
+MLFQ         CLOCK   │    14        2         3 │      ✓      │       47          29 │     7609
+
+Relatório completo de cada linha: resultados/mlfq/<ESC>-<MEM>-<N>cores/relatorio.txt

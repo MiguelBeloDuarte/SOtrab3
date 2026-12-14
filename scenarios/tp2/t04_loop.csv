@@ -1,0 +1,4 @@
+# t04_loop - ciclo 1..5 com 4 frames: o FIFO falha em todos os acessos
+# parametros: --pframes 4 --threshold 0
+100,0,0,[1,2,3,4,5,1,2,3,4,5]
+100,0,0,[1,2,3,4,5,1,2,3,4,5]
