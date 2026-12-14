@@ -21,8 +21,8 @@ lista_cenarios() {
         if [ -d "$f" ]; then primeiro=$(ls "$f"*.csv | head -1); n=$(ls "$f"*.csv | wc -l)
         else primeiro=$f; n=1; fi
         nome=$(basename "$f" .csv)
-        desc=$(head -1 "$primeiro" | sed 's/^# *[^ ]* - //')
-        params=$(grep -h '^# parametros:' "$primeiro" | head -1 | sed 's/^# parametros: *//')
+        desc=$(head -1 "$primeiro" | sed 's/^# *[^ ]* - //' | tr -d '\r')
+        params=$(grep -h '^# parametros:' "$primeiro" | head -1 | sed 's/^# parametros: *//' | tr -d '\r')
         printf '  %-16s %d app(s)  %s\n' "$nome" "$n" "$desc"
         printf '  %-16s           [%s]\n' "" "$params"
     done
@@ -112,7 +112,7 @@ else
     NOME=$(basename "$ALVO" .csv)
 fi
 PRIMEIRO=$(echo "$FICHEIROS" | head -1)
-PARAMS=$(grep -h '^# parametros:' "$PRIMEIRO" | head -1 | sed 's/^# parametros://')
+PARAMS=$(grep -h '^# parametros:' "$PRIMEIRO" | head -1 | sed 's/^# parametros://' | tr -d '\r')   # tr: aceita .csv com fins de linha do Windows
 
 # cores: o que foi pedido > o do cenário > 2
 if [ -z "$CORES" ]; then
